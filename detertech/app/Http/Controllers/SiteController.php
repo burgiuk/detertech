@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\WeatherService;
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreSiteRequest;
+use App\Http\Requests\UpdateSiteRequest;
 use App\Models\Site;
+use App\Services\WeatherService;
+use Illuminate\Http\RedirectResponse;
 
 class SiteController extends Controller
 {
@@ -40,8 +42,11 @@ class SiteController extends Controller
         return view('pages.site.create');
     }
 
-    public function store(){
+    public function store(StoreSiteRequest $request): RedirectResponse
+    {
+        Site::create($request->validated());
 
+        return redirect()->route('sites.index');
     }
 
     public function edit(Site $site)
@@ -49,8 +54,10 @@ class SiteController extends Controller
         return view('pages.site.edit', compact('site'));
     }
 
-    public function update(Site $site, Request $request)
+    public function update(UpdateSiteRequest $request, Site $site): RedirectResponse
     {
-        // Logic to update the site with the provided data
+        $site->update($request->validated());
+
+        return redirect()->route('sites.index');
     }
 }
