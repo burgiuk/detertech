@@ -14,7 +14,7 @@ class SiteController extends Controller
 
     public function show(Site $site)
     {
-        return view('site.show', compact('site'));
+        return view('pages.site.show', compact('site'));
     }
 
     public function create()

@@ -4,11 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SiteController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('dashboard');
 });
 
-// Route::resource('sites', SiteController::class);
-
-Route::livewire('/sites','pages::site.index');
-
-
+Route::resource('sites', SiteController::class);
