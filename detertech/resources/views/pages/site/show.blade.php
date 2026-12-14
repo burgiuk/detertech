@@ -53,6 +53,21 @@
             </dl>
         </div>
     </div>
+    <div>
+        <h2 class="text-xl font-semibold">Site Status</h2>
+        <p>Current Status: {{ $site->status['status'] }}</p>
+        <p>Last Checked: {{ $site->status['last_checked'] }}</p>
+        <p>Power Type: {{ $site->status['power_type'] }}</p>
+        <p {{ $site->status['battery_level'] < 20 ? 'class="text-red-500"' : '' }}>Battery Level: {{ $site->status['battery_level'] }}%</p>
+        @if (!empty($site->status['warnings']))
+            <h3 class="text-lg font-semibold">Warnings</h3>
+            <ul class="list-disc pl-5">
+                @foreach ($site->status['warnings'] as $warning)
+                    <li>{{ $warning }}</li>
+                @endforeach
+            </ul>
+        @endif
+    </div>
     <a href="{{ route('sites.edit', $site) }}"
         class="mt-6 inline-flex rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
         Edit site

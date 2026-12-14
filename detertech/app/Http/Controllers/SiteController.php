@@ -6,13 +6,15 @@ use App\Http\Requests\StoreSiteRequest;
 use App\Http\Requests\UpdateSiteRequest;
 use App\Models\Site;
 use App\Services\WeatherService;
+use App\Services\SiteStatusService;
 use Illuminate\Http\RedirectResponse;
 
 class SiteController extends Controller
 {
 
     public function __construct(
-        public WeatherService $weatherService
+        public WeatherService $weatherService,
+        public SiteStatusService $siteStatusService
     )
     {
     }
@@ -33,6 +35,8 @@ class SiteController extends Controller
         $weatherData['current']['corrected_wind_direction'] = $this->weatherService->correctedWindDirection($weatherData['current']['wind_direction_10m']);
 
         $site->weatherData = $weatherData;
+
+        $site->status = $this->siteStatusService->getSiteStatus($site);
 
         return view('pages.site.show', compact('site'));
     }
